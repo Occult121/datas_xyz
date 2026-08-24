@@ -1,0 +1,109 @@
+<html> 
+<head> 
+</head> 
+<body style ="background-color : LightGreen"> 
+<h1><marquee behavior ="slide">DBMS , DATA WAREHOUSE AND DATA MINING </marquee></h1><br> 
+<h2> 
+<nav> 
+<a href="#Loss less join decomposition">Loss less join decomposition</a>| 
+<a href="#existence dependency"> existence dependency </a>| 
+<a href="#functional dependency"> functional dependency </a>| 
+<a href="#normalization">normalization </a>| 
+<a href="#database recovery"> database recovery </a>| 
+<a href="#acid properties"> acid properties </a>| 
+</nav> 
+</h2> 
+<br> 
+<section id ="Loss less join decomposition" style ="background-color :blue"> 
+<font color ="white"> 
+there are 2 rel schema r1 and r2 , s.t   for all attributes in r1 and r2 ,<br> 
+ there is always r1   u    r2 --> r1    and   r1   u   r2 ---> r2 holding good . dependency preservation occurs herein <br> 
+<a target="_blank" href="https://devendraworld.wordpress.com/2019/03/27/lossless-and-lossy-decomposition-in-dbms/"><img src="https://devendraworld.wordpress.com/wp-content/uploads/2019/03/th-21250884587976999282..jpg" alt ="g" width ="350" height ="350"></a>
+ </font>
+<br><br> 
+</section> 
+<br> 
+<br> 
+<section id ="existence dependency" style ="background-color : yellow"> 
+<a target="_blank" href="#existence dependency"> existence dependency </a><br> 
+
+there ‘s a rel schema r where for all attributes in r, the functional dependency x ->y s.t if operationally y gets deleted , <br> 
+so is x. y is dominant entity , x is subordinate entity . dependency preservation occurs herein<br><br> 
+<figure> 
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSggaIHhgo_7Qak_q4_IKOKFIVEKg9xcUiij9fduqHpwzGbnAAbJ9OMcr8&s=10" alt ="g" width ="350" height="350"> 
+<figcaption><a target="_blank" href="https://www2.cs.sfu.ca/CourseCentral/354/zaiane/material/slides/Chapter2/sld021.htm">https://www2.cs.sfu.ca/CourseCentral/354/zaiane/material/slides/Chapter2/sld021.htm</a> 
+</figcaption></figure> 
+<br> 
+</section> 
+<br><br> 
+<section id ="functional dependency" style ="background-color :white"> 
+<table width ="60%" border ="1"> 
+<tr> 
+<td> 
+Full functional dependency</td><td> 	All non key attributes are fully dependent on key attribute</td></tr> 
+<tr><td>  
+Partial functional dependency</td><td>	Some non key attributes are dependent on key attribute and remaining non key attributes<br> 
+ are dependent on key attribute and on some different non key attributes </td></tr> 
+<tr><td> 
+Transitive dependency </td><td> 	Attributes in key col of one rel correspond to key attributes in col of a different rel</td></tr> 
+<tr><td> 
+Multi valued dependency</td><td> 	In 4NF</td></tr> 
+<tr><td>  
+Join dependency</td><td> 	In 5NF ,  there’s a rel schema r that is divided into subsets r1 , r2 , r3  … to n terms s.t   r = r1  u   r2   u   r3  u …. .then *[r1 r2 r3 …] is a<br> 
+ join dependency in r, if each of r’s is a primary key to r , then rel schema r in 5NF </td></tr></table> 
+</section> 
+<br><br> 
+<section id="normalization" style ="background-color : pink"> 
+	The removal of data redundancy from existing tables / rels is normalization. While 1nf has redundant data ,<br> 
+ that is removed to some degrees in 2nf . still higher nf is BCNF  that defines  super key values .all rel.  schemas in 3NF <br> 
+ are in BCNF  but the reverse is not always holding good . there’s a rel r where for all func . dependencies  f on r, can find a <- r <br> 
+ and b <- r  s.t    a ->b is a trivial dependency in f+ ,s.t at least one of foll is true :<br> 
+ a --> b is a trivial dependency in r,<br> 
+ a is a super key to r . <br>
+still higher nf is 3NF  that describes candidate key values , transitive dependencies . <br> 
+ there’s a rel r where for all func . dependencies  f on r, can find a<- r and b <- r  s.t    a -->b is a trivial dependency in f+ ,<br>
+s.t at least one of foll is true :<br> 
+ a -->b is a trivial dependency in r,<br> 
+ a is a super key to r, <br> 
+can find an extraneous attribute in [b-a], that is contained in  a candidate key for r . <br> 
+4nf defines multi valued dependencies . <br> 
+5NF  describes join dependencies , In 5NF ,  there’s a rel schema r that is divided into subsets r1 , r2 , r3  … to n terms s.t <br> 
+  r = r1  u   r2   u   r3  u …. .then *[r1 r2 r3 …] is a join dependency in r, if each of r’s is a primary key to r ,<br> 
+ then rel schema r in 5NF<br><br> 
+</section> 
+<br><br> 
+<section id="database recovery" style ="background-color :white"> 
+	Where a database is to be recovered from hd failure we use check –pt method of log – recovery .<br> 
+ a check –pt is a special log record , the main steps in this recovery using check –pts as foll. -----<ul type="disc"> 
+<li>  output onto stable storage all log records residing in main memory </li> 
+<li> ---output all modified buffer block onto disk </li> 
+<li> ---- output onto stable storage a log record check pt , </li> 
+</ul> 
+<br> 
+no database modifications can occurs where a check pt in progress . we now suppose that a hd failure occurs<br> 
+ where a transaction is executing . log is consulted bckwds till finds transaction commit , log is still consulted backwds<br> 
+ till finds check pt , log is still consulted backwds till finds transaction start --- that identifies transaction.<br> 
+ Now, undo /redo operations can be performed on this transaction and any that executed thereafter .<br><br> 
+</section> 
+<br><br> 
+<section id="acid properties" style ="background-color :green"> 
+<iframe width ="400" height ="1000" src="https://dev.to/nidheesh_/acid-properties-in-dbms-495h"></iframe> 
+<br><br> 
+</section> 
+
+<font size="60">DATA WAREHOUSE AND DATA MINING </font> 
+<br> 
+<iframe width="500" height ="1700" src="https://www.itransition.com/business-intelligence/data-warehousing/olap"></iframe> 
+
+<BR><BR> 
+<a target="_blank" href="https://www.geeksforgeeks.org/big-data/data-warehousing/"><img src="https://media.geeksforgeeks.org/wp-content/uploads/20250127161828904427/data_warehouse-660.webp" alt="h" width ="400" height ="400"></a> 
+<br><br> 
+<iframe width ="400" height="800" src="https://data-flair.training/blogs/data-mining-techniques/"></iframe> 
+<br><br> 
+<footer> 
+<h2> webpage designed by <a href="#RATUL" target="_blank"> RATUL </a></h2> 
+<br> 
+</footer> 
+<br> 
+</body> 
+</html> 
